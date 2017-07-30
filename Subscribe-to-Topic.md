@@ -25,7 +25,7 @@ FROSBridgeMsg* ParseMessage(TSharedPtr<FJsonObject> JsonObject) const override
 }
 ```
 
-### `CallBack`
+## `CallBack`
 The `CallBack` function is declared as a `void CallBack(FROSBridgeMsg* msg)` function. We need to first downcast the `msg` pointer to desired subclass type. See following example: 
 
 ```cpp
