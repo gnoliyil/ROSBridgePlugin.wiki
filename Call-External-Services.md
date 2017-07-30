@@ -30,6 +30,13 @@ public:
 ```
 
 ## Usage
+Service client instances should be created in the beginning of the program. 
+
+```cpp
+// Add service client for /add_two_ints service
+ServiceClient = new FROSAddTwoIntsClient(TEXT("add_two_ints"));
+```
+
 To call an external service, we need to first create the service request and response instances. The request instance should have arguments and the response could be empty. Then we call the `Handler->CallService` function. After the external service provider returns the result, the `CallBack` function in the `ServiceClient` will be called. See the following example: 
 
 ```cpp
