@@ -28,3 +28,15 @@ public:
     }
 };
 ```
+
+## Usage
+To call an external service, we need to first create the service request and response instances. The request instance should have arguments and the response could be empty. Then we call the `Handler->CallService` function. After the external service provider returns the result, the `CallBack` function in the `ServiceClient` will be called. See the following example: 
+
+```cpp
+int NumA = FMath::RandRange(1, 10000);
+int NumB = FMath::RandRange(1, 10000);
+TSharedPtr<FROSBridgeSrv::SrvRequest> Request = MakeShareable(new FROSBridgeSrvRospytutorialsAddTwoInts::Request(NumA, NumB));
+TSharedPtr<FROSBridgeSrv::SrvResponse> Response = MakeShareable(new FROSBridgeSrvRospytutorialsAddTwoInts::Response());
+UE_LOG(LogTemp, Log, TEXT("Call Service in Tick: %d + %d"), NumA, NumB);
+Handler->CallService(ServiceClient, Request, Response);
+```
